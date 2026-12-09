@@ -47,7 +47,7 @@ python -m venv .venv
 
 Activate it:
 
-- Windows (Command Prompt): `.venv\Scriptsctivate`
+- Windows (Command Prompt): `.venv\Scripts\activate`
 - Windows (PowerShell): `.venv\Scripts\Activate.ps1`
 - macOS / Linux: `source .venv/bin/activate`
 
