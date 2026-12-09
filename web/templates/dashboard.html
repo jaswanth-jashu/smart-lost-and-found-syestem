@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_rows.html" import table %}
+{% block content %}
+<h1>Welcome, {{ user.name }}</h1>
+<div class="stats">
+{% for label, n in stats.items() %}<div class="stat"><b>{{ n }}</b><span>{{ label }}</span></div>{% endfor %}
+</div>
+<div class="actions">
+  <a class="btn lost" href="{{ url_for('report', kind='lost') }}">Report Lost Item</a>
+  <a class="btn found" href="{{ url_for('report', kind='found') }}">Report Found Item</a>
+  <a class="btn alt" href="{{ url_for('search') }}">Search Items</a>
+  <a class="btn alt" href="{{ url_for('matches') }}">View Matches</a>
+</div>
+<section class="card">
+<h2>How it works</h2>
+<ol class="steps">
+<li><b>Register or log in</b> — you are signed in.</li>
+<li><b>Choose</b> <a href="{{ url_for('report', kind='lost') }}">Report Lost Item</a> or <a href="{{ url_for('report', kind='found') }}">Report Found Item</a>.</li>
+<li><b>Enter details</b> — item, location, date and an optional photo.</li>
+<li><b>Submit</b> — details are validated and saved.</li>
+<li><b><a href="{{ url_for('search') }}">Search</a></b> by name, category or location.</li>
+<li><b><a href="{{ url_for('matches') }}">Possible matches</a></b> are shown for your review.</li>
+<li><b>Contact</b> the reporter only through the application, and verify ownership.</li>
+<li><b>Resolve</b> — after the item is returned, mark the report Resolved or Closed.</li>
+</ol></section>
+<h2>Latest reports</h2>
+{{ table(recent) }}
+{% endblock %}

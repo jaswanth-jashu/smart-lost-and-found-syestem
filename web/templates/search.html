@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_rows.html" import table %}
+{% block content %}
+<h1>Search reports</h1>
+<form class="filters card" method="get">
+  <label>Keyword <input name="keyword" value="{{ a.get('keyword','') }}"></label>
+  <label>Type <select name="kind"><option value="">All</option>
+    {% for k in config.KINDS %}<option {{ 'selected' if a.get('kind')==k }}>{{ k }}</option>{% endfor %}</select></label>
+  <label>Category <select name="category"><option value="">All</option>
+    {% for c in config.CATEGORIES %}<option {{ 'selected' if a.get('category')==c }}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Status <select name="status"><option value="">All</option>
+    {% for s in config.STATUSES %}<option {{ 'selected' if a.get('status')==s }}>{{ s }}</option>{% endfor %}</select></label>
+  <label>Location <input name="location" value="{{ a.get('location','') }}"></label>
+  <label>From <input type="date" name="date_from" value="{{ a.get('date_from','') }}"></label>
+  <label>To <input type="date" name="date_to" value="{{ a.get('date_to','') }}"></label>
+  <button class="btn">Search</button>
+</form>
+<p class="muted">{{ results|length }} report(s)</p>
+{% from "_rows.html" import table %}{{ table(results) }}
+{% endblock %}

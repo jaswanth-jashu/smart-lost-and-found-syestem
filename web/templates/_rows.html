@@ -1,0 +1,15 @@
+{% macro table(results) %}
+{% if results %}
+<div class="scroll"><table>
+<tr><th>Type</th><th>Item</th><th>Category</th><th>Location</th><th>Date</th><th>Status</th><th>Reporter</th><th></th></tr>
+{% for r in results %}
+<tr class="{{ 'hidden-row' if r['is_hidden'] }}">
+<td><span class="tag {{ r['kind']|lower }}">{{ r['kind'] }}</span></td>
+<td>{{ r['name'] }}{% if r['is_hidden'] %} <em>(hidden)</em>{% endif %}</td>
+<td>{{ r['category'] }}</td><td>{{ r['location'] }}</td><td>{{ r['event_date'] }}</td>
+<td><span class="st {{ r['status']|lower }}">{{ r['status'] }}</span></td>
+<td>{{ r['reporter'] }}</td>
+<td><a href="{{ url_for('item', item_id=r['id']) }}">View</a></td></tr>
+{% endfor %}</table></div>
+{% else %}<p class="muted">No reports found.</p>{% endif %}
+{% endmacro %}

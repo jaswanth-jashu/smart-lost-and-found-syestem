@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin dashboard</h1>
+<h2>All reports</h2>
+{% if results %}<div class="scroll"><table>
+<tr><th>Type</th><th>Item</th><th>Reporter</th><th>Status</th><th>Visible</th><th>Actions</th></tr>
+{% for r in results %}<tr class="{{ 'hidden-row' if r['is_hidden'] }}">
+<td><span class="tag {{ r['kind']|lower }}">{{ r['kind'] }}</span></td>
+<td><a href="{{ url_for('item', item_id=r['id']) }}">{{ r['name'] }}</a></td><td>{{ r['reporter'] }}</td>
+<td>
+<form method="post" action="{{ url_for('status', item_id=r['id']) }}" class="inline">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<select name="status" onchange="this.form.submit()">{% for s in config.STATUSES %}<option {{ 'selected' if r['status']==s }}>{{ s }}</option>{% endfor %}</select></form></td>
+<td>{{ 'Hidden' if r['is_hidden'] else 'Yes' }}</td>
+<td><form method="post" action="{{ url_for('hide', item_id=r['id']) }}" class="inline">
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="{{ url_for('admin') }}">
+<input type="hidden" name="hidden" value="{{ 0 if r['is_hidden'] else 1 }}">
+<button class="link">{{ 'Restore' if r['is_hidden'] else 'Hide' }}</button></form></td>
+</tr>{% endfor %}</table></div>{% else %}<p class="muted">No reports.</p>{% endif %}
+<h2>Users</h2>
+<div class="scroll"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr>
+{% for u in users %}<tr><td>{{ u['name'] }}</td><td>{{ u['email'] }}</td><td>{{ 'Admin' if u['is_admin'] else 'User' }}</td><td>{{ u['created_at'] }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

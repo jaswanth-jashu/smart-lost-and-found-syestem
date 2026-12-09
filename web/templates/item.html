@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+<h1><span class="tag {{ it['kind']|lower }}">{{ it['kind'] }}</span> {{ it['name'] }}
+  <span class="st {{ it['status']|lower }}">{{ it['status'] }}</span></h1>
+{% if it['is_hidden'] %}<div class="flash error">This report is hidden from other users.</div>{% endif %}
+<div class="detail">
+{% if it['photo'] %}<img src="{{ url_for('photo', name=it['photo']) }}" alt="Item photograph">{% endif %}
+<dl>
+<dt>Category</dt><dd>{{ it['category'] }}</dd>
+<dt>Description</dt><dd>{{ it['description'] }}</dd>
+<dt>Location</dt><dd>{{ it['location'] }}</dd>
+<dt>Date</dt><dd>{{ it['event_date'] }}</dd>
+<dt>Reported by</dt><dd>{{ it['reporter'] }} on {{ it['created_at'] }}</dd>
+</dl></div>
+
+{% if not owner and it['status'] == 'Open' and not it['is_hidden'] %}
+<form method="post" action="{{ url_for('contact', item_id=it['id']) }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <button class="btn">Contact the reporter</button>
+  <span class="muted">Your request is logged. Verify ownership before arranging a return.</span>
+</form>{% endif %}
+
+{% if owner or user.is_admin %}
+<form method="post" action="{{ url_for('status', item_id=it['id']) }}" class="row">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Update status <select name="status">
+    {% for s in config.STATUSES %}<option {{ 'selected' if it['status']==s }}>{{ s }}</option>{% endfor %}</select></label>
+  <button class="btn alt">Save status</button>
+</form>{% endif %}
+{% if user.is_admin %}
+<form method="post" action="{{ url_for('hide', item_id=it['id']) }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="hidden" value="{{ 0 if it['is_hidden'] else 1 }}">
+  <button class="btn alt">{{ 'Restore report' if it['is_hidden'] else 'Hide inappropriate report' }}</button>
+</form>{% endif %}
+</section>
+
+{% if related %}
+<h2>Possible matches</h2>
+<div class="scroll"><table><tr><th>Item</th><th>Location</th><th>Date</th><th>Score</th></tr>
+{% for r in related %}<tr><td><a href="{{ url_for('item', item_id=r['id']) }}">{{ r['name'] }}</a></td>
+<td>{{ r['location'] }}</td><td>{{ r['event_date'] }}</td><td>{{ r['score'] }}%</td></tr>{% endfor %}</table></div>
+{% endif %}
+{% if requests %}
+<h2>Contact requests</h2>
+<ul>{% for c in requests %}<li>{{ c['name'] }} ({{ c['email'] }}) — {{ c['created_at'] }}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

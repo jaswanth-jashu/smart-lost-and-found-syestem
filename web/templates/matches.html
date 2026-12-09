@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Possible matches</h1>
+<p class="muted">Suggestions for you to review. A match is not proof of ownership.</p>
+{% if rows %}
+<div class="scroll"><table>
+<tr><th>Score</th><th>Lost item</th><th>Lost at</th><th>Found item</th><th>Found at</th></tr>
+{% for m in rows %}<tr>
+<td><b>{{ m['score'] }}%</b></td>
+<td><a href="{{ url_for('item', item_id=m['lost_id']) }}">{{ m['lost_name'] }}</a></td><td>{{ m['lost_location'] }}</td>
+<td><a href="{{ url_for('item', item_id=m['found_id']) }}">{{ m['found_name'] }}</a></td><td>{{ m['found_location'] }}</td>
+</tr>{% endfor %}</table></div>
+{% else %}<p class="muted">No possible matches yet.</p>{% endif %}
+{% endblock %}

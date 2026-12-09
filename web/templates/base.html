@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ title_app }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('dashboard') }}">🔎 {{ title_app }}</a>
+  {% if user %}
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('report', kind='lost') }}">Report Lost</a>
+    <a href="{{ url_for('report', kind='found') }}">Report Found</a>
+    <a href="{{ url_for('search') }}">Search</a>
+    <a href="{{ url_for('matches') }}">Matches</a>
+    <a href="{{ url_for('my') }}">My Reports</a>
+    {% if user.is_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+    <form method="post" action="{{ url_for('logout') }}" class="inline">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="link">Log out ({{ user.name }})</button>
+    </form>
+  </nav>
+  {% endif %}
+</header>
+<main>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}
+  <div class="flash {{ cat }}">{{ msg }}</div>
+{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer>A match is a suggestion, not proof of ownership. Verify ownership before returning an item.</footer>
+</body>
+</html>
