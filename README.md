@@ -1,36 +1,91 @@
 # Smart Lost and Found System
 
-A Python desktop application for reporting, searching and matching lost and found items.
+A Python application (website and desktop app) for reporting, searching and matching
+lost and found items.
 
-## Requirements
+## Installation (step by step)
 
-- Windows with Python 3.10 or newer
-- CustomTkinter and Pillow (listed in `requirements.txt`)
+### Step 1 - Install the tools
 
-## Install and run
+| Tool | Needed for | Download |
+|---|---|---|
+| Python 3.10 or newer | running the project | https://www.python.org/downloads/ |
+| Git | cloning the project | https://git-scm.com/downloads |
 
-See [INSTALL.md](INSTALL.md) for the full step-by-step guide (one-click `install.bat` / `install.sh`).
+On Windows, tick **Add python.exe to PATH** in the Python installer.
+Check both are installed:
 
-## Run (quick)
+```
+python --version
+git --version
+```
+
+### Step 2 - Clone the repository
+
+Open a terminal (Command Prompt, PowerShell or Terminal) in the folder where you want
+the project, then run:
+
+```
+git clone https://github.com/jaswanth-jashu/smart-lost-and-found-syestem.git
+cd smart-lost-and-found-syestem
+```
+
+No Git? On the GitHub page click **Code > Download ZIP**, unzip it, and open the folder.
+
+### Step 3 - Install the dependencies
+
+**Option A - one click**
+
+- Windows: double-click `install.bat`
+- macOS / Linux: `chmod +x *.sh` then `./install.sh`
+
+**Option B - manual (any system)**
+
+```
+python -m venv .venv
+```
+
+Activate it:
+
+- Windows (Command Prompt): `.venv\Scriptsctivate`
+- Windows (PowerShell): `.venv\Scripts\Activate.ps1`
+- macOS / Linux: `source .venv/bin/activate`
+
+Then install:
 
 ```
 python -m pip install -r requirements.txt
-python main.py
 ```
 
-The first time, the application asks you to create the administrator account.
-Other users then create accounts from the login screen.
+This installs Flask (website), CustomTkinter (desktop app) and Pillow (photos).
 
-## Run as a website
+### Step 4 - Run the project
 
-```
-python -m pip install -r requirements.txt
-python run_web.py
-```
+**Website** (works in any browser, also on phones)
 
-Open http://127.0.0.1:5000 . The first visit asks you to create the administrator
-account. The website works on phones and uses the same database and rules as the
-desktop app (`data/` folder).
+- Windows: double-click `start_web.bat`
+- macOS / Linux: `./start_web.sh`
+- Manual (with the virtual environment active): `python run_web.py`
+
+Open http://127.0.0.1:5000 in your browser. Stop the server with `Ctrl+C`.
+
+**Desktop app**
+
+- Windows: double-click `start_desktop.bat`
+- macOS / Linux: `./start_desktop.sh`
+- Manual: `python main.py`
+
+(Linux needs Tk for the desktop app: `sudo apt install python3-tk`.)
+
+### Step 5 - First use
+
+1. The first start asks you to **create the administrator account**. There is no default
+   login: choose any name, email and a password of at least 8 characters.
+2. Other users click **Register** on the login screen.
+3. Report a lost or found item, search, review matches, contact the reporter, and mark
+   the report Resolved when the item is returned.
+
+More detail and troubleshooting: [INSTALL.md](INSTALL.md).
 
 ## Test
 
