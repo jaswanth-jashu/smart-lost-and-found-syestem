@@ -7,7 +7,11 @@ A Python desktop application for reporting, searching and matching lost and foun
 - Windows with Python 3.10 or newer
 - CustomTkinter and Pillow (listed in `requirements.txt`)
 
-## Run
+## Install and run
+
+See [INSTALL.md](INSTALL.md) for the full step-by-step guide (one-click `install.bat` / `install.sh`).
+
+## Run (quick)
 
 ```
 python -m pip install -r requirements.txt
