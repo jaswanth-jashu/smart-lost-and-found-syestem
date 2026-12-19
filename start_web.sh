@@ -1,4 +1,4 @@
 #!/usr/bin/env sh
 cd "$(dirname "$0")"
-. .venv/bin/activate
-python run_web.py
+[ -f .venv/bin/activate ] && . .venv/bin/activate
+python3 run_web.py || python run_web.py
