@@ -1,0 +1,103 @@
+test_bad_emails_rejected (tests.test_extended.AuthTests.test_bad_emails_rejected) ... ok
+test_duplicate_email_case_insensitive (tests.test_extended.AuthTests.test_duplicate_email_case_insensitive) ... ok
+test_empty_name_rejected (tests.test_extended.AuthTests.test_empty_name_rejected) ... ok
+test_login_case_insensitive_email_and_whitespace (tests.test_extended.AuthTests.test_login_case_insensitive_email_and_whitespace) ... ok
+test_normal_user_not_admin (tests.test_extended.AuthTests.test_normal_user_not_admin) ... ok
+test_password_not_stored_plain (tests.test_extended.AuthTests.test_password_not_stored_plain) ... ok
+test_same_password_different_hash (tests.test_extended.AuthTests.test_same_password_different_hash) ... ok
+test_second_admin_blocked (tests.test_extended.AuthTests.test_second_admin_blocked) ... ok
+test_short_password_rejected (tests.test_extended.AuthTests.test_short_password_rejected) ... ok
+test_sql_injection_in_login (tests.test_extended.AuthTests.test_sql_injection_in_login) ... ok
+test_wrong_password_and_unknown_user_same_message (tests.test_extended.AuthTests.test_wrong_password_and_unknown_user_same_message) ... ok
+test_found_before_lost_never_matches (tests.test_extended.MatchingQualityTests.test_found_before_lost_never_matches) ... ok
+test_hidden_items_not_matched (tests.test_extended.MatchingQualityTests.test_hidden_items_not_matched) ... ok
+test_identical_reports_score_100 (tests.test_extended.MatchingQualityTests.test_identical_reports_score_100) ... ok
+test_known_gap_synonyms (tests.test_extended.MatchingQualityTests.test_known_gap_synonyms)
+Documented limitation: 'mobile' vs 'phone' is not understood. ... ok
+test_matches_visible_only_to_participants (tests.test_extended.MatchingQualityTests.test_matches_visible_only_to_participants) ... ok
+test_resolved_items_leave_match_list_and_return_when_reopened (tests.test_extended.MatchingQualityTests.test_resolved_items_leave_match_list_and_return_when_reopened) ... ok
+test_should_match (tests.test_extended.MatchingQualityTests.test_should_match) ... ok
+test_should_not_match (tests.test_extended.MatchingQualityTests.test_should_not_match) ... ok
+test_500_reports_load_and_search_fast (tests.test_extended.PerformanceTests.test_500_reports_load_and_search_fast) ... FAIL
+test_contact_rules (tests.test_extended.PermissionTests.test_contact_rules) ... ok
+test_hide_is_admin_only_and_invisible_to_others (tests.test_extended.PermissionTests.test_hide_is_admin_only_and_invisible_to_others) ... ok
+test_invalid_status (tests.test_extended.PermissionTests.test_invalid_status) ... ok
+test_missing_item (tests.test_extended.PermissionTests.test_missing_item) ... ok
+test_only_owner_or_admin_change_status (tests.test_extended.PermissionTests.test_only_owner_or_admin_change_status) ... ok
+test_failed_photo_does_not_create_report (tests.test_extended.PhotoTests.test_failed_photo_does_not_create_report) ... ok
+test_missing_file (tests.test_extended.PhotoTests.test_missing_file) ... ok
+test_not_an_image (tests.test_extended.PhotoTests.test_not_an_image) ... ok
+test_too_big (tests.test_extended.PhotoTests.test_too_big) ... ok
+test_valid_photo_saved_as_jpeg_and_rescaled (tests.test_extended.PhotoTests.test_valid_photo_saved_as_jpeg_and_rescaled) ... ok
+test_bad_category_and_kind (tests.test_extended.ReportValidationTests.test_bad_category_and_kind) ... ok
+test_date_rules (tests.test_extended.ReportValidationTests.test_date_rules) ... ok
+test_html_stored_raw_but_escaped_in_pages (tests.test_extended.ReportValidationTests.test_html_stored_raw_but_escaped_in_pages) ... ok
+test_missing_fields (tests.test_extended.ReportValidationTests.test_missing_fields) ... ok
+test_unicode_and_long_text (tests.test_extended.ReportValidationTests.test_unicode_and_long_text) ... ok
+test_valid_report (tests.test_extended.ReportValidationTests.test_valid_report) ... ok
+test_bad_date_filter (tests.test_extended.SearchTests.test_bad_date_filter) ... ok
+test_combined (tests.test_extended.SearchTests.test_combined) ... ok
+test_date_range (tests.test_extended.SearchTests.test_date_range) ... ok
+test_filters (tests.test_extended.SearchTests.test_filters) ... ok
+test_keyword_matches_any_column (tests.test_extended.SearchTests.test_keyword_matches_any_column) ... ok
+test_newest_first (tests.test_extended.SearchTests.test_newest_first) ... ok
+test_no_filter_returns_all (tests.test_extended.SearchTests.test_no_filter_returns_all) ... ok
+test_wildcards_and_injection_are_literal (tests.test_extended.SearchTests.test_wildcards_and_injection_are_literal) ... ok
+test_all_pages_render_for_admin (tests.test_extended.WebTests.test_all_pages_render_for_admin) ... ok
+test_form_keeps_values_after_error (tests.test_extended.WebTests.test_form_keeps_values_after_error) ... ok
+test_logout_ends_session_and_needs_csrf (tests.test_extended.WebTests.test_logout_ends_session_and_needs_csrf) ... ok
+test_non_admin_forbidden_everywhere_admin (tests.test_extended.WebTests.test_non_admin_forbidden_everywhere_admin) ... ok
+test_oversized_upload (tests.test_extended.WebTests.test_oversized_upload) ... ok
+test_photo_route_blocks_traversal (tests.test_extended.WebTests.test_photo_route_blocks_traversal) ... Exception ignored in: <_io.FileIO name='C:\\Users\\JASWANTH\\AppData\\Local\\Temp\\tmp6ndz295q' mode='rb+' closefd=True>
+Traceback (most recent call last):
+  File "C:\Users\JASWANTH\AppData\Local\Programs\Python\Python312\Lib\ast.py", line 269, in iter_child_nodes
+    def iter_child_nodes(node):
+    
+ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\JASWANTH\\AppData\\Local\\Temp\\tmp6ndz295q' mode='rb+' closefd=True>
+ok
+test_register_mismatched_passwords (tests.test_extended.WebTests.test_register_mismatched_passwords) ... ok
+test_session_cookie_flags (tests.test_extended.WebTests.test_session_cookie_flags) ... ok
+test_unauthenticated_redirects (tests.test_extended.WebTests.test_unauthenticated_redirects) ... ok
+test_unknown_report_kind_and_missing_item (tests.test_extended.WebTests.test_unknown_report_kind_and_missing_item) ... ok
+test_upload_non_image_rejected_nicely (tests.test_extended.WebTests.test_upload_non_image_rejected_nicely) ... ok
+test_xss_is_escaped (tests.test_extended.WebTests.test_xss_is_escaped) ... ok
+test_duplicate_email_is_rejected (tests.test_system.AccountTests.test_duplicate_email_is_rejected) ... ok
+test_invalid_details_are_rejected (tests.test_system.AccountTests.test_invalid_details_are_rejected) ... ok
+test_login_with_correct_password (tests.test_system.AccountTests.test_login_with_correct_password) ... ok
+test_login_with_wrong_password_is_rejected (tests.test_system.AccountTests.test_login_with_wrong_password_is_rejected) ... ok
+test_only_one_first_administrator (tests.test_system.AccountTests.test_only_one_first_administrator) ... ok
+test_password_is_not_stored_as_plain_text (tests.test_system.AccountTests.test_password_is_not_stored_as_plain_text) ... ok
+test_different_items_in_the_same_place_do_not_match (tests.test_system.MatchingTests.test_different_items_in_the_same_place_do_not_match) ... ok
+test_identical_details_score_100 (tests.test_system.MatchingTests.test_identical_details_score_100) ... ok
+test_item_found_before_it_was_lost_does_not_match (tests.test_system.MatchingTests.test_item_found_before_it_was_lost_does_not_match) ... ok
+test_reopened_report_is_matched_again (tests.test_system.MatchingTests.test_reopened_report_is_matched_again) ... ok
+test_resolved_reports_leave_the_match_list (tests.test_system.MatchingTests.test_resolved_reports_leave_the_match_list) ... ok
+test_similar_reports_match (tests.test_system.MatchingTests.test_similar_reports_match) ... ok
+test_small_spelling_differences (tests.test_system.MatchingTests.test_small_spelling_differences) ... ok
+test_users_see_only_their_own_matches (tests.test_system.MatchingTests.test_users_see_only_their_own_matches) ... ok
+test_contact_request (tests.test_system.ReportTests.test_contact_request) ... ok
+test_file_that_is_not_an_image_is_rejected (tests.test_system.ReportTests.test_file_that_is_not_an_image_is_rejected) ... ok
+test_hidden_reports (tests.test_system.ReportTests.test_hidden_reports) ... ok
+test_only_owner_or_admin_can_change_status (tests.test_system.ReportTests.test_only_owner_or_admin_can_change_status) ... ok
+test_photo_is_saved (tests.test_system.ReportTests.test_photo_is_saved) ... ok
+test_required_fields_and_dates_are_checked (tests.test_system.ReportTests.test_required_fields_and_dates_are_checked) ... ok
+test_search_filters (tests.test_system.ReportTests.test_search_filters) ... ok
+test_csrf_required (tests.test_web.WebFlowTest.test_csrf_required) ... ok
+test_full_process (tests.test_web.WebFlowTest.test_full_process) ... ok
+test_login_required (tests.test_web.WebFlowTest.test_login_required) ... ok
+
+======================================================================
+FAIL: test_500_reports_load_and_search_fast (tests.test_extended.PerformanceTests.test_500_reports_load_and_search_fast)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\JASWANTH\OneDrive\Desktop\Smart_Lost_and_Found_System\tests\test_extended.py", line 339, in test_500_reports_load_and_search_fast
+    self.assertLess(insert_time, 90)
+AssertionError: 805082.3515994549 not less than 90
+
+----------------------------------------------------------------------
+Ran 80 tests in 807003.649s
+
+FAILED (failures=1)
+
+[perf] 500 reports inserted with matching in 805082.4s; search 2 ms
+exit=1

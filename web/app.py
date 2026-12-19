@@ -156,10 +156,9 @@ def create_app(data_dir=config.DATA_DIR):
             try:
                 upload = request.files.get("photo")
                 if upload and upload.filename:
-                    handle = tempfile.NamedTemporaryFile(delete=False)
-                    upload.save(handle)
-                    handle.close()
-                    tmp = handle.name
+                    with tempfile.NamedTemporaryFile(delete=False) as handle:
+                        tmp = handle.name
+                        upload.save(handle)
                 item_id, count = items.add_report(
                     db(), user, kind, f["name"], f["category"], f["description"],
                     f["location"], f["event_date"], tmp, photo_dir)
